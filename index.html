@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>coming soon — PlanetMaple</title>
+    <style>
+        :root {
+            --bg: #0b0b0e;
+            --text: #e8e0d5;
+            --glow-warm: rgba(255, 195, 140, 0.22);
+            --glow-outer: rgba(255, 180, 120, 0.06);
+            --accent-color: rgba(220, 200, 175, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 50% 45%, rgba(40, 35, 30, 0.7) 0%, transparent 70%),
+                radial-gradient(ellipse at 50% 55%, rgba(25, 22, 20, 0.5) 0%, transparent 60%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+            cursor: default;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Subtle grid overlay — faint blocky texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        /* Large ambient background glow — slow drift */
+        .bg-ambient {
+            position: fixed;
+            inset: -20%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at 50% 50%, var(--glow-outer) 0%, transparent 55%);
+            animation: ambientDrift 10s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes ambientDrift {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(1.5%, -1%) scale(1.03);
+            }
+            50% {
+                transform: translate(-0.5%, 1.5%) scale(0.98);
+            }
+            75% {
+                transform: translate(-1%, -0.5%) scale(1.02);
+            }
+        }
+
+        /* Main centered container */
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* The pulsing glow circle behind the text */
+        .glow-orb {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(220px, 38vw, 380px);
+            height: clamp(220px, 38vw, 380px);
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    var(--glow-warm) 0%,
+                    rgba(255, 185, 130, 0.08) 25%,
+                    rgba(255, 150, 100, 0.02) 50%,
+                    transparent 70%);
+            animation: breathe 5s ease-in-out infinite;
+            pointer-events: none;
+            filter: blur(2px);
+        }
+
+        /* Secondary softer glow — offset timing for organic feel */
+        .glow-orb--secondary {
+            width: clamp(280px, 48vw, 500px);
+            height: clamp(280px, 48vw, 500px);
+            background: radial-gradient(circle,
+                    rgba(255, 200, 150, 0.06) 0%,
+                    rgba(255, 170, 120, 0.02) 35%,
+                    transparent 65%);
+            animation: breathe 6.5s ease-in-out 1.5s infinite;
+            filter: blur(6px);
+        }
+
+        @keyframes breathe {
+            0%, 100% {
+                opacity: 0.65;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+            35% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.08);
+            }
+            55% {
+                opacity: 0.7;
+                transform: translate(-50%, -50%) scale(0.98);
+            }
+            75% {
+                opacity: 0.9;
+                transform: translate(-50%, -50%) scale(1.04);
+            }
+        }
+
+        /* Main title */
+        .title {
+            position: relative;
+            z-index: 3;
+            font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+            font-weight: 350;
+            letter-spacing: 0.28em;
+            color: var(--text);
+            text-transform: lowercase;
+            text-align: center;
+            animation: textShimmer 5s ease-in-out infinite;
+            text-shadow:
+                0 0 30px rgba(255, 200, 150, 0.25),
+                0 0 80px rgba(255, 180, 130, 0.12),
+                0 0 140px rgba(255, 160, 110, 0.06);
+        }
+
+        @keyframes textShimmer {
+            0%, 100% {
+                text-shadow:
+                    0 0 30px rgba(255, 200, 150, 0.25),
+                    0 0 80px rgba(255, 180, 130, 0.12),
+                    0 0 140px rgba(255, 160, 110, 0.06);
+            }
+            40% {
+                text-shadow:
+                    0 0 38px rgba(255, 210, 155, 0.35),
+                    0 0 95px rgba(255, 190, 140, 0.18),
+                    0 0 160px rgba(255, 170, 120, 0.09);
+            }
+            65% {
+                text-shadow:
+                    0 0 26px rgba(255, 195, 145, 0.2),
+                    0 0 70px rgba(255, 175, 125, 0.1),
+                    0 0 130px rgba(255, 155, 105, 0.05);
+            }
+        }
+
+        /* Tiny diamond accent */
+        .accent {
+            position: relative;
+            z-index: 3;
+            margin-top: clamp(18px, 3vh, 32px);
+            font-size: 0.55rem;
+            color: var(--accent-color);
+            letter-spacing: 0.15em;
+            animation: accentPulse 5s ease-in-out infinite;
+            text-shadow: 0 0 12px rgba(255, 190, 140, 0.3);
+        }
+
+        @keyframes accentPulse {
+            0%, 100% {
+                opacity: 0.4;
+                text-shadow: 0 0 12px rgba(255, 190, 140, 0.3);
+            }
+            50% {
+                opacity: 0.7;
+                text-shadow: 0 0 20px rgba(255, 200, 150, 0.5);
+            }
+        }
+
+        /* Server name – slightly smaller than the title, same spacing as above */
+        .server-name {
+            position: relative;
+            z-index: 3;
+            margin-top: clamp(18px, 3vh, 32px);
+            font-size: clamp(1.3rem, 3.6vw, 2.2rem);
+            color: var(--accent-color);
+            letter-spacing: 0.18em;
+            font-weight: 300;
+            animation: serverPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes serverPulse {
+            0%, 100% {
+                opacity: 0.6;
+                text-shadow:
+                    0 0 25px rgba(255, 200, 150, 0.2),
+                    0 0 60px rgba(255, 180, 130, 0.08),
+                    0 0 100px rgba(255, 160, 110, 0.04);
+            }
+            50% {
+                opacity: 1;
+                text-shadow:
+                    0 0 35px rgba(255, 210, 155, 0.35),
+                    0 0 80px rgba(255, 190, 140, 0.15),
+                    0 0 140px rgba(255, 170, 120, 0.08);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Large slow-drifting ambient glow -->
+    <div class="bg-ambient" aria-hidden="true"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <!-- Glow orbs behind text -->
+        <div class="glow-orb glow-orb--secondary" aria-hidden="true"></div>
+        <div class="glow-orb" aria-hidden="true"></div>
+
+        <!-- Text -->
+        <h1 class="title">coming soon</h1>
+        <span class="accent">◆</span>
+        <span class="server-name">PlanetMaple</span>
+    </div>
+
+</body>
+</html>
